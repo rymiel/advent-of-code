@@ -4,7 +4,7 @@ COMMONFLAGS := -I aoclib++ -std=c++23 -pipe -march=native
 DEBUGFLAGS  := -O0 -g
 RELFLAGS    := -O2
 
-CXX_DIRS := 2025 mits2025
+CXX_DIRS := 2025 mits2025 2026
 
 CXX_SOURCES := $(wildcard $(addsuffix /*.cpp,$(CXX_DIRS)))
 CXX_OBJECTS := $(patsubst %.cpp,build/%.o,$(CXX_SOURCES))
