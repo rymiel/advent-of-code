@@ -40,7 +40,7 @@ public:
     using iterator_category = std::forward_iterator_tag;
     using value_type = Point;
 
-    value_type operator*() const {
+    Point operator*() const {
       auto [q, r] = std::div(n, w);
       return Point{r, q};
     }
