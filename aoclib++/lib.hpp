@@ -31,3 +31,9 @@ inline auto read_lines() -> std::vector<std::string> {
     lines.push_back(s);
   return lines;
 }
+
+inline auto read_lines(const std::invocable<const std::string&> auto& fn) {
+  std::string s;
+  while (std::getline(std::cin, s))
+    fn(s);
+}
