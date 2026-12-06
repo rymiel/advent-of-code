@@ -9,6 +9,7 @@ struct Point {
   int x, y;
 
   auto operator+(const Point& other) const -> Point { return {x + other.x, y + other.y}; }
+  auto operator-(const Point& other) const -> Point { return {x - other.x, y - other.y}; }
   auto operator<=>(const Point& other) const = default;
 
   friend std::istream& operator>>(std::istream& io, Point& p) {
@@ -35,10 +36,12 @@ public:
     int w;
 
   public:
+    Iterator() : n{0}, w{0} {}
     Iterator(int n, int w) : n{n}, w{w} {}
 
-    using iterator_category = std::forward_iterator_tag;
+    using iterator_concept = std::forward_iterator_tag;
     using value_type = Point;
+    using difference_type = std::ptrdiff_t;
 
     Point operator*() const {
       auto [q, r] = std::div(n, w);
@@ -62,9 +65,12 @@ public:
 
   explicit PointIota(Point bound) : bound{bound} {}
 
-  Iterator begin() { return Iterator(0, bound.x); }
-  Iterator end() { return Iterator(bound.x * bound.y, bound.x); }
+  Iterator begin() const { return Iterator(0, bound.x); }
+  Iterator end() const { return Iterator(bound.x * bound.y, bound.x); }
 };
+
+template<>
+constexpr bool std::ranges::enable_borrowed_range<PointIota> = true;
 
 template <typename T> class Map2D {
 public:
@@ -82,6 +88,10 @@ public:
   auto operator[](Point p) -> std::vector<T>::reference { return m_data.at(p.y * width + p.x); }
 
   auto operator[](Point p) const -> std::vector<T>::const_reference { return m_data.at(p.y * width + p.x); }
+
+  auto operator[](int x, int y) -> std::vector<T>::reference { return m_data.at(y * width + x); }
+
+  auto operator[](int x, int y) const -> std::vector<T>::const_reference { return m_data.at(y * width + x); }
 
   auto operator<=>(const Map2D<T>& other) const = default;
 
