@@ -12,7 +12,7 @@ CXX_DEPENDS := $(patsubst %.cpp,build/%.d,$(CXX_SOURCES))
 EXEC	    := $(patsubst %.cpp,%,$(CXX_SOURCES))
 EXEC_REL    := $(patsubst %.cpp,%.rel,$(CXX_SOURCES))
 
-Z3_SRC	:= 2025/day10.cpp mits2025/day19.cpp
+Z3_SRC	:= 2025/day10.cpp mits2025/day19.cpp 2026/day7.cpp
 Z3_OBJ 	:= $(patsubst %.cpp,build/%.o,$(Z3_SRC))
 
 WARNING := -Wall -Wextra -Wmost -Wno-missing-designated-field-initializers

@@ -10,6 +10,7 @@ struct Point {
 
   auto operator+(const Point& other) const -> Point { return {x + other.x, y + other.y}; }
   auto operator-(const Point& other) const -> Point { return {x - other.x, y - other.y}; }
+  auto operator/(int scalar) const -> Point { return {x / scalar, y / scalar}; }
   auto operator<=>(const Point& other) const = default;
 
   friend std::istream& operator>>(std::istream& io, Point& p) {
